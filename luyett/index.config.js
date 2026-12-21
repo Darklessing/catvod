@@ -126,6 +126,9 @@ var index_config_default = {
   fktv: {
     urls: ["https://m.fktv.me", "https://fktv.me"]
   },
+  aizj: {
+    urls: ["https://www.aizj.pro"]
+  },
   getav: {
     urls: ["https://getav.co"]
   },
@@ -174,6 +177,7 @@ var index_config_default = {
       {"key": "nodejs_kankanya", "name": "🎬 看看鸭", "enable": true},
       {"key": "nodejs_vivy", "name": "🎬 vivy追番", "enable": true},
       {"key": "nodejs_fktv", "name": "🎬 凡客TV", "enable": true},
+      {"key": "nodejs_aizj", "name": "🎬 爱追剧", "enable": true},
       {"key": "nodejs_bili_all", "name": "🎬 哔哩哔哩", "enable": true},
       {"key": "nodejs_sharemount", "name": "📦 网盘合集", "enable": true},
       {"key": "nodejs_mycloud", "name": "⭐️ 我的网盘", "enable": true},
