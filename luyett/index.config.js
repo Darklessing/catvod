@@ -134,8 +134,8 @@ var index_config_default = {
   },
   tgchannel: {
     url: "https://t.me",
-    count: 4,
-    enableImage: true,
+    count: 2,
+    enableImage: false,
     homeChannelUsername: ["tgsearchers7", "douerpan"],
     channelUsername: ["Q66Share", "alyp_TV", "ucpanpan", "ucquark", "tianyirigeng", "hao115", "guaguale115", "ydypzyfx", "tgsearchers6", "NewQuark", "dianyingshare", "XiangxiuNB", "yunpanpan", "kuakeyun", "Quark_Movies", "qixingzhenren", "longzbija", "alyp_4K_Movies", "yunpanshare", "shareAliyun", "alyp_1", "xx123pan"],
     channelRemark: {
