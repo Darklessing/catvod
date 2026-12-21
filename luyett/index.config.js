@@ -132,6 +132,9 @@ var index_config_default = {
   getav: {
     urls: ["https://getav.co"]
   },
+  yeshe: {
+    urls: ["https://yesheai.com", "https://yeshe.tv", "https://www.yesheai.com", "https://www.yeshe.tv"]
+  },
   passcode: {
     enter: "99",
     exit: "66"
@@ -185,7 +188,8 @@ var index_config_default = {
       {"key": "nodejs_dudb", "name": "📁 本地DB", "enable": false},
       {"key": "nodejs_js", "name": "📦 本地JS", "enable": false},
       {"key": "nodejs_alist_ceshi", "name": "♻️ Alist 测试", "enable": true},
-      {"key": "nodejs_getav", "name": "GetAV", "enable": true},
+      {"key": "nodejs_getav", "name": "🔞GetAV", "enable": true},
+      {"key": "nodejs_yeshe", "name": "🔞夜社短剧", "enable": true},
       {"key": "nodejs_baseset", "name": "⚙️ 配置中心", "enable": true},
       {"key": "nodejs_push", "name": "🚀 手动推送", "enable": true}
     ]
