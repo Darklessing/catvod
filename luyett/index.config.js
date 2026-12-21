@@ -126,6 +126,13 @@ var index_config_default = {
   fktv: {
     urls: ["https://m.fktv.me", "https://fktv.me"]
   },
+  getav: {
+    urls: ["https://getav.co"]
+  },
+  passcode: {
+    enter: "99",
+    exit: "66"
+  },
   tgsou: {
     tgPic: true,
     count: 0,
@@ -174,6 +181,7 @@ var index_config_default = {
       {"key": "nodejs_dudb", "name": "📁 本地DB", "enable": false},
       {"key": "nodejs_js", "name": "📦 本地JS", "enable": false},
       {"key": "nodejs_alist_ceshi", "name": "♻️ Alist 测试", "enable": true},
+      {"key": "nodejs_getav", "name": "GetAV", "enable": true},
       {"key": "nodejs_baseset", "name": "⚙️ 配置中心", "enable": true},
       {"key": "nodejs_push", "name": "🚀 手动推送", "enable": true}
     ]
