@@ -129,6 +129,9 @@ var index_config_default = {
   aizj: {
     urls: ["https://www.aizj.pro"]
   },
+  guazi: {
+    urls: ["https://api.bp7kprw.com/Pc", "https://sdapi.cfxyr5z.com/Pc", "http://sdapi.cfxyr5z.com/Pc", "https://api.yamkxn4.com/Pc"]
+  },
   getav: {
     urls: ["https://getav.co"]
   },
@@ -181,6 +184,7 @@ var index_config_default = {
       {"key": "nodejs_vivy", "name": "🎬 vivy追番", "enable": true},
       {"key": "nodejs_fktv", "name": "🎬 凡客TV", "enable": true},
       {"key": "nodejs_aizj", "name": "🎬 爱追剧", "enable": true},
+      {"key": "nodejs_guazi", "name": "🎬 瓜子影视", "enable": true},
       {"key": "nodejs_bili_all", "name": "🎬 哔哩哔哩", "enable": true},
       {"key": "nodejs_sharemount", "name": "📦 网盘合集", "enable": true},
       {"key": "nodejs_mycloud", "name": "⭐️ 我的网盘", "enable": true},
