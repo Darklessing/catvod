@@ -141,7 +141,6 @@ var index_config_default = {
       "https://api.wsyzy.net/api.php/provide/vod",
       "https://cj.lziapi.com/api.php/provide/vod",
       "https://api.1080zyku.com/inc/api_mac10.php",
-      "https://155api.com/api.php/provide/vod",
       "https://tyyszy.com/api.php/provide/vod/",
       "https://bfzyapi.com/api.php/provide/vod/",
       "https://xsd.sdzyapi.com/api.php/provide/vod/",
