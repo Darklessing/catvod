@@ -138,6 +138,12 @@ var index_config_default = {
   yeshe: {
     urls: ["https://yesheai.com", "https://yeshe.tv", "https://www.yesheai.com", "https://www.yeshe.tv"]
   },
+  twixive: {
+    urls: ["https://twixive.net"]
+  },
+  heiliao: {
+    urls: ["https://jetyz1.wqbxlomb.cc", "https://51hlws.com"]
+  },
   passcode: {
     enter: "99",
     exit: "66"
@@ -194,6 +200,8 @@ var index_config_default = {
       {"key": "nodejs_alist_ceshi", "name": "♻️ Alist 测试", "enable": true},
       {"key": "nodejs_getav", "name": "🔞GetAV", "enable": true},
       {"key": "nodejs_yeshe", "name": "🔞夜社短剧", "enable": true},
+      {"key": "nodejs_twixive", "name": "🔞TwiXive", "enable": true},
+      {"key": "nodejs_heiliao", "name": "🔞51黑料", "enable": true},
       {"key": "nodejs_baseset", "name": "⚙️ 配置中心", "enable": true},
       {"key": "nodejs_push", "name": "🚀 手动推送", "enable": true}
     ]
