@@ -187,6 +187,9 @@ var index_config_default = {
   tingyou: {
     urls: ["https://tingyou.fm", "https://appp.fdhtbz.cn/api/h5/listening", "https://tingyou.fm/listening-api"]
   },
+  huashijie: {
+    urls: ["https://huashijie.tv"]
+  },
   getav: {
     urls: ["https://getav.co"]
   },
@@ -268,6 +271,7 @@ var index_config_default = {
       {"key": "nodejs_ximalaya", "name": "🎧喜马拉雅", "enable": true},
       {"key": "nodejs_qingting", "name": "🎧蜻蜓FM", "enable": true},
       {"key": "nodejs_tingyou", "name": "🎧听友听书", "enable": true},
+      {"key": "nodejs_huashijie", "name": "📺华视界直播", "enable": true},
       {"key": "nodejs_sharemount", "name": "📦 网盘合集", "enable": true},
       {"key": "nodejs_mycloud", "name": "⭐️ 我的网盘", "enable": true},
       {"key": "nodejs_alist_tvbox", "name": "🎬 Alist-TVbox", "enable": true},
