@@ -24325,8 +24325,7 @@ function kkCleanEpName(name) {
   return String(name || "").replace(/\$/g, "＄").replace(/#/g, "＃").trim();
 }
 function kkBrandContent(hosts, lines) {
-  return ["🦋 蝴蝶影视官方交流群：@tvshare23", "当前主站：" + hosts.host,
-    new Array(29).join("━"), new Array(8).join("━")].concat(lines).join("\n");
+  return lines.join("\n");
 }
 function kkCleanSynopsis(text) {
   return String(text || "").split("\n").map(function (line) {
@@ -24426,7 +24425,6 @@ async function kkDetail(hosts, videoId) {
       if (part.trim()) actors.push(part.trim());
     });
   }
-  actors.push("🦋 TG群: @tvshare23");
   var desc = kkCleanSynopsis(det.desc);
   var content;
   if (desc) content = kkBrandContent(hosts, [desc]);
@@ -24442,7 +24440,7 @@ async function kkDetail(hosts, videoId) {
     type_name: det.genres.join("/"), vod_year: det.year,
     vod_area: det.tags.length > 1 ? det.tags[1] : "",
     vod_remarks: det.rows["备注"] ? "可可影视 | " + det.rows["备注"] : "可可影视",
-    vod_actor: actors.join(" / "), vod_director: "🦋 蝴蝶影视",
+    vod_actor: actors.join(" / "), vod_director: "",
     vod_content: content,
     vod_play_from: froms.join("$$$"), vod_play_url: linesOut.join("$$$"),
     style: { type: "rect", ratio: 0.7 }
