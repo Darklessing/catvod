@@ -16141,7 +16141,14 @@ var ppnixSpider, ppnixUrlsRoute, ppnixExports = {}, ppnixMod = W(() => {
       var self = ppnixSelfBase(req);
       var url = self ? self + "/pp-m3u8?u=" + encodeURIComponent(upstream) : upstream;
       var out = { parse: 0, url: url, header: { "Referer": base + "/cn/", "User-Agent": PPNIX_UA } };
-      if (hasCn) out.subt = base + "/info/subtitle/" + infoId + "/" + encodeURIComponent(param) + "/cn.srt";
+      if (hasCn) {
+        var subtUp = base + "/info/subtitle/" + infoId + "/" + encodeURIComponent(param) + "/cn.srt";
+        var subtUrl = self ? self + "/pp-subt?u=" + encodeURIComponent(subtUp) : subtUp;
+        out.subt = subtUrl;
+        out.subtitle = subtUrl;
+        out.subs = [{ name: "中文", url: subtUrl, format: "srt" }];
+        out.subs_urls = [subtUrl];
+      }
       return res.send(out);
     } catch (e) {
       return res.send({ parse: 0, url: "", header: {}, msg: String(e && e.message || e).slice(0, 120) });
@@ -16187,6 +16194,18 @@ var ppnixSpider, ppnixUrlsRoute, ppnixExports = {}, ppnixMod = W(() => {
       return res.code(502).send("key failed");
     }
   }
+  async function ppnixSubtHandler(req, res) {
+    try {
+      var u = String((req.query && req.query.u) || "");
+      if (!/^https?:\/\//.test(u)) return res.code(400).send("bad url");
+      var r = await fetch(u, { headers: { "user-agent": PPNIX_UA, "referer": u } });
+      var text = await r.text();
+      res.header("content-type", "application/x-subrip; charset=utf-8");
+      return res.send(text);
+    } catch (e) {
+      return res.code(502).send("subtitle failed");
+    }
+  }
   ppnixSpider = {
     meta: { key: "ppnix", name: "🎬 PPnix", type: 3 },
     staticHome: function () { return JSON.parse(JSON.stringify({ class: PPNIX_CLASSES })); },
@@ -16205,6 +16224,7 @@ var ppnixSpider, ppnixUrlsRoute, ppnixExports = {}, ppnixMod = W(() => {
       e.post("/play", ppnixPlayHandler);
       e.get("/pp-m3u8", ppnixM3u8Handler);
       e.get("/pp-key", ppnixKeyHandler);
+      e.get("/pp-subt", ppnixSubtHandler);
       e.get("/proxy/:site/:what/:flag/:shareId/:fileId/:end", en);
     }
   };
