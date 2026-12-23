@@ -132,6 +132,9 @@ var index_config_default = {
   guazi: {
     urls: ["https://api.bp7kprw.com/Pc", "https://sdapi.cfxyr5z.com/Pc", "http://sdapi.cfxyr5z.com/Pc", "https://api.yamkxn4.com/Pc"]
   },
+  keke: {
+    urls: ["https://www.kkys20.com", "https://vres.jzxjlj.com"]
+  },
   aggduanju: {
     urls: ["https://freevideo.zqqds.cn", "https://api-store.qmplaylet.com", "https://mbd.baidu.com", "https://new.tianjinzhitongdaohe.com", "https://api.drama.9ddm.com", "https://xifan-api-cn.youlishipin.com", "http://read.api.duodutek.com", "https://sv.baidu.com", "https://api.app.gxshxy.com", "https://djw123.com", "https://minidrama-api.contentchina.com", "https://www.duanju55.com"]
   },
@@ -159,7 +162,6 @@ var index_config_default = {
       "https://collect.wolongzyw.com/api.php/provide/vod",
       "https://api.xinlangapi.com/xinlangapi.php/provide/vod",
       "https://api.wwzy.tv/api.php/provide/vod",
-      "https://api.zuidapi.com/api.php/provide/vod",
       "https://m3u8.apiyhzy.com/api.php/provide/vod",
       "https://api.niuniuzy.me/api.php/provide/vod",
       "https://api.apibdzy.com/api.php/provide/vod",
@@ -175,6 +177,9 @@ var index_config_default = {
       "https://hhzyapi.com/api.php/provide/vod/",
       "https://cdn.dzzyapi.com/api.php/provide/vod/"
     ]
+  },
+  ximalaya: {
+    urls: ["https://m.ximalaya.com", "https://api.cenguigui.cn"]
   },
   getav: {
     urls: ["https://getav.co"]
@@ -197,6 +202,9 @@ var index_config_default = {
     jg: "https://jinguoduanju.app",
     yg: "https://www.yeguodj.com",
     hg: "https://huangguo.video"
+  },
+  kissjav: {
+    urls: ["https://kissjav.li"]
   },
   passcode: {
     enter: "99",
@@ -245,8 +253,10 @@ var index_config_default = {
       {"key": "nodejs_fktv", "name": "🎬 凡客TV", "enable": true},
       {"key": "nodejs_aizj", "name": "🎬 爱追剧", "enable": true},
       {"key": "nodejs_guazi", "name": "🎬 瓜子影视", "enable": true},
+      {"key": "nodejs_keke", "name": "🎬可可影视", "enable": true},
       {"key": "nodejs_aggduanju", "name": "🎬聚合短剧", "enable": true},
       {"key": "nodejs_quanwang", "name": "🎬聚合采集", "enable": true},
+      {"key": "nodejs_ximalaya", "name": "🎧喜马拉雅", "enable": true},
       {"key": "nodejs_bili_all", "name": "🎬 哔哩哔哩", "enable": true},
       {"key": "nodejs_sharemount", "name": "📦 网盘合集", "enable": true},
       {"key": "nodejs_mycloud", "name": "⭐️ 我的网盘", "enable": true},
@@ -260,6 +270,7 @@ var index_config_default = {
       {"key": "nodejs_heiliao", "name": "🔞51黑料", "enable": true},
       {"key": "nodejs_chigua", "name": "🔞51吃瓜", "enable": true},
       {"key": "nodejs_duanju", "name": "🔞聚合短剧", "enable": true},
+      {"key": "nodejs_kissjav", "name": "🔞KissJAV", "enable": true},
       {"key": "nodejs_baseset", "name": "⚙️ 配置中心", "enable": true},
       {"key": "nodejs_push", "name": "🚀 手动推送", "enable": true}
     ]
