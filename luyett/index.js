@@ -26221,6 +26221,16 @@ html body .ant-tabs .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn{color:va
 html body .ant-tabs-ink-bar{display:none !important}
 html body .ant-tabs-tab:active .ant-tabs-tab-btn{transform:scale(.94)}
 html body .ant-tabs-tabpane{animation-duration:.12s !important}
+html body .ant-tabs-nav{box-sizing:border-box !important;max-width:100% !important}
+html body .ant-tabs-nav-wrap{box-sizing:border-box !important;max-width:100% !important;overflow:hidden !important}
+html body .ant-tabs-nav-list{display:flex !important;flex-wrap:wrap !important;gap:6px !important;transform:none !important;max-width:100% !important;justify-content:center !important}
+html body .ant-tabs-tab{flex:0 1 auto !important;box-sizing:border-box !important;margin:0 !important}
+html body .ant-tabs-nav-list::after{content:"";flex-basis:100%;height:0;order:4}
+html body #lg-passcode-btn{order:5;margin-left:0 !important}
+html body .ant-tabs-nav-wrap{border-radius:24px !important;padding:8px !important;display:block !important;width:100% !important}
+html body .ant-tabs-nav-list{width:100% !important}
+html body .ant-tabs-nav-operations{display:none !important}
+html body #lg-backup-btn{order:6}
 /* --- buttons --- */
 html body .ant-btn{
   border-radius:999px !important;border:1px solid var(--lg-border) !important;
@@ -26693,6 +26703,32 @@ html body *{-webkit-tap-highlight-color:transparent}
     return null;
   }
   function ensure(){
+    var list = document.querySelector(".ant-tabs-nav-list");
+    if (list) {
+      list.style.setProperty("display", "flex", "important");
+      list.style.setProperty("flex-wrap", "wrap", "important");
+      list.style.setProperty("justify-content", "center", "important");
+      list.style.setProperty("width", "100%", "important");
+      list.style.setProperty("transform", "none", "important");
+      var wrap = list.parentNode;
+      if (wrap) {
+        wrap.style.setProperty("display", "block", "important");
+        wrap.style.setProperty("width", "100%", "important");
+        wrap.style.setProperty("box-sizing", "border-box", "important");
+      }
+    }
+    var allBtns = document.querySelectorAll(".ant-tabs-nav-list .ant-tabs-tab, #lg-passcode-btn, #lg-backup-btn");
+    for (var bi = 0; bi < allBtns.length; bi++) {
+      var b = allBtns[bi];
+      if ((b.textContent || "").trim() === "备份" && b.className.indexOf("ant-tabs-tab") >= 0) continue;
+      b.style.setProperty("flex", "1 1 22%", "important");
+      b.style.setProperty("justify-content", "center", "important");
+      b.style.setProperty("text-align", "center", "important");
+      b.style.setProperty("padding", "12px 6px", "important");
+      b.style.setProperty("font-size", "16px", "important");
+      b.style.setProperty("box-sizing", "border-box", "important");
+      b.style.setProperty("margin", "0", "important");
+    }
     var tab = findBackupTab();
     if (tab && tab.style.display !== "none") tab.style.display = "none";
     if (document.getElementById("lg-backup-btn")) return;
