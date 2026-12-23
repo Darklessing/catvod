@@ -206,6 +206,9 @@ var index_config_default = {
   kissjav: {
     urls: ["https://kissjav.li"]
   },
+  chengguo: {
+    urls: ["https://chengguodj.com"]
+  },
   passcode: {
     enter: "99",
     exit: "66"
@@ -232,7 +235,6 @@ var index_config_default = {
       {"key": "nodejs_douban", "name": "☘️ 豆瓣", "enable": true},
       {"key": "nodejs_wanoujuhe", "name": "☁️ 玩偶", "enable": true},
       {"key": "nodejs_wouniu", "name": "☁️ 蜗牛", "enable": true},
-      {"key": "nodejs_panlian", "name": "☁️ 盘链", "enable": true},
       {"key": "nodejs_filejin", "name": "☁️ 观影", "enable": true},
       {"key": "nodejs_jying", "name": "☁️ 聚影", "enable": true},
       {"key": "nodejs_pansou", "name": "☁️ 盘搜", "enable": true},
@@ -271,6 +273,7 @@ var index_config_default = {
       {"key": "nodejs_chigua", "name": "🔞51吃瓜", "enable": true},
       {"key": "nodejs_duanju", "name": "🔞聚合短剧", "enable": true},
       {"key": "nodejs_kissjav", "name": "🔞KissJAV", "enable": true},
+      {"key": "nodejs_chengguo", "name": "🔞橙果短剧", "enable": true},
       {"key": "nodejs_baseset", "name": "⚙️ 配置中心", "enable": true},
       {"key": "nodejs_push", "name": "🚀 手动推送", "enable": true}
     ]
