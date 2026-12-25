@@ -187,6 +187,9 @@ var index_config_default = {
   tingyou: {
     urls: ["https://tingyou.fm", "https://appp.fdhtbz.cn/api/h5/listening", "https://tingyou.fm/listening-api"]
   },
+  kanqiu9580: {
+    urls: ["https://www.9580.cc"]
+  },
   huashijie: {
     urls: ["https://huashijie.tv"]
   },
@@ -214,6 +217,18 @@ var index_config_default = {
   },
   kissjav: {
     urls: ["https://kissjav.li"]
+  },
+  hsck: {
+    urls: ["https://www.hsck01.net", "https://hsck01.net", "https://x99dh.cc", "https://x99dh.one", "https://x99dh.net", "https://x99dh.lat"]
+  },
+  madou: {
+    urls: ["https://madou.club", "https://dash.madou.club"]
+  },
+  pinksnake: {
+    urls: ["https://pinksnake.cc"]
+  },
+  guaguale: {
+    urls: ["https://91nb4.shop", "https://glhifj9.xn--42coaf0dt4cvgm6e.xyz", "https://91dscg.com", "https://jump-a.keepmovingforward.top", "https://grandeleite.shop:4323", "https://xn--21bv6a4b2aycg.com:4323", "https://www.91ggl.com", "https://jugesax.kutazes.cc"]
   },
   chengguo: {
     urls: ["https://chengguodj.com"]
@@ -272,6 +287,7 @@ var index_config_default = {
       {"key": "nodejs_qingting", "name": "🎧蜻蜓FM", "enable": true},
       {"key": "nodejs_tingyou", "name": "🎧听友听书", "enable": true},
       {"key": "nodejs_huashijie", "name": "📺华视界直播", "enable": true},
+      {"key": "nodejs_kanqiu9580", "name": "⚽9580看球", "enable": true},
       {"key": "nodejs_sharemount", "name": "📦 网盘合集", "enable": true},
       {"key": "nodejs_mycloud", "name": "⭐️ 我的网盘", "enable": true},
       {"key": "nodejs_alist_tvbox", "name": "🎬 Alist-TVbox", "enable": true},
@@ -286,6 +302,10 @@ var index_config_default = {
       {"key": "nodejs_duanju", "name": "🔞聚合短剧", "enable": true},
       {"key": "nodejs_kissjav", "name": "🔞KissJAV", "enable": true},
       {"key": "nodejs_chengguo", "name": "🔞橙果短剧", "enable": true},
+      {"key": "nodejs_guaguale", "name": "🔞瓜刮乐", "enable": true},
+      {"key": "nodejs_pinksnake", "name": "🔞粉蛇短视频", "enable": true},
+      {"key": "nodejs_madou", "name": "🔞麻豆社", "enable": true},
+      {"key": "nodejs_hsck", "name": "🔞黄色仓库", "enable": true},
       {"key": "nodejs_baseset", "name": "⚙️ 配置中心", "enable": true},
       {"key": "nodejs_push", "name": "🚀 手动推送", "enable": true}
     ]
