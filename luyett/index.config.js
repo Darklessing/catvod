@@ -105,6 +105,9 @@ var index_config_default = {
   dongpian: {
     urls: ["https://dongpian10.com", "https://dongpiandi.ai"]
   },
+  hdmoli: {
+    urls: ["https://www.hdmoli.com", "https://www.hdmoli.pro"]
+  },
   lxyy: {
     urls: ["https://tv.lxyy.club"]
   },
@@ -269,6 +272,7 @@ var index_config_default = {
       {"key": "nodejs_guangyaqsxy", "name": "☁️ 光鸭臻影社", "enable": true},
       {"key": "nodejs_gyweb", "name": "☁️ 观影视界", "enable": true},
       {"key": "nodejs_lxyy", "name": "☁️ 洛雪聚合", "enable": true},
+      {"key": "nodejs_hdmoli", "name": "☁️HDmoli", "enable": true},
       {"key": "nodejs_sm3", "name": "☁️ 久久短剧", "enable": true},
       {"key": "nodejs_dongpian", "name": "🎬 懂片帝", "enable": true},
       {"key": "nodejs_duse", "name": "🎬 毒舌电影", "enable": true},
