@@ -230,6 +230,9 @@ var index_config_default = {
   kissjav: {
     urls: ["https://kissjav.li"]
   },
+  porncgw: {
+    urls: ["https://porncgw.com"]
+  },
   rouvideo: {
     urls: ["https://rou.video"]
   },
@@ -326,6 +329,7 @@ var index_config_default = {
       {"key": "nodejs_madou", "name": "🔞麻豆社", "enable": true},
       {"key": "nodejs_hsck", "name": "🔞黄色仓库", "enable": true},
       {"key": "nodejs_rouvideo", "name": "🔞肉视频", "enable": true},
+      {"key": "nodejs_porncgw", "name": "🔞porn吃瓜网", "enable": true},
       {"key": "nodejs_baseset", "name": "⚙️ 配置中心", "enable": true},
       {"key": "nodejs_push", "name": "🚀 手动推送", "enable": true}
     ]
