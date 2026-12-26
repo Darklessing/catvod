@@ -27668,9 +27668,26 @@ hanxiaoquanSpider = {
     e.post("/search", async function (req) {
       var body = req.body || {};
       var page = Math.max(1, parseInt(body.page || 1, 10) || 1);
-      var kw = String(body.wd || body.keyword || "");
+      var kw = String(body.wd || body.keyword || "").trim();
       var data = await hxqApi(req, "/api/search", { keyword: kw, page: String(page) });
-      return hxqPage(hxqCards(data), page);
+      var cards = hxqCards(data);
+      var exact = cards.filter(function (c) { return c.vod_name.indexOf(kw) >= 0; });
+      if (exact.length) return hxqPage(exact, page);
+      if (page > 1) return hxqPage([], page);
+      var jobs = [];
+      ["0", "1", "2", "3", "100"].forEach(function (cid) {
+        for (var p = 1; p <= 5; p++) {
+          jobs.push(hxqApi(req, "/api/list", { c_id: cid, page: String(p) }));
+        }
+      });
+      var all = await Promise.all(jobs);
+      var seen = {}, out = [];
+      all.forEach(function (d) {
+        hxqCards(d).forEach(function (c) {
+          if (c.vod_name.indexOf(kw) >= 0 && !seen[c.vod_id]) { seen[c.vod_id] = true; out.push(c); }
+        });
+      });
+      return hxqPage(out, 1);
     });
     e.post("/play", async function (req) {
       var body = req.body || {};
