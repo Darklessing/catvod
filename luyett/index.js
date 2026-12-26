@@ -26669,7 +26669,9 @@ kanqiu9580Spider = {
         return String(x.id || "").replace(/^wy_/, "") === id;
       })[0];
       if (!m) return { list: [] };
-      var eps = (m.lines || []).filter(function (l) { return l && l.url; })
+      var eps = (m.lines || []).filter(function (l) {
+          return l && l.url && String(l.name || "").indexOf("线路1") < 0 && String(l.url).indexOf("ooo0ooo.top") < 0;
+        })
         .map(function (l, i) { return (l.name || ("线路" + (i + 1))) + "$" + l.url; });
       if (!eps.length) eps.push("暂无线路$");
       return {
