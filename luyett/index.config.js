@@ -208,27 +208,11 @@ var index_config_default = {
   getav: {
     urls: ["https://getav.co"]
   },
-  yeshe: {
-    urls: ["https://yesheai.com", "https://yeshe.tv", "https://www.yesheai.com", "https://www.yeshe.tv"]
-  },
   twixive: {
     urls: ["https://twixive.net"]
   },
-  heiliao: {
-    urls: ["https://jetyz1.wqbxlomb.cc", "https://51hlws.com"]
-  },
   chigua: {
     urls: ["https://51cg1.com"]
-  },
-  duanju: {
-    urls: ["https://7maoduanju.com", "https://jinguoduanju.app", "https://www.yeguodj.com", "https://huangguo.video"],
-    qm: "https://7maoduanju.com",
-    jg: "https://jinguoduanju.app",
-    yg: "https://www.yeguodj.com",
-    hg: "https://huangguo.video"
-  },
-  kissjav: {
-    urls: ["https://kissjav.li"]
   },
   porncgw: {
     urls: ["https://porncgw.com"]
@@ -236,17 +220,11 @@ var index_config_default = {
   rouvideo: {
     urls: ["https://rou.video"]
   },
-  hsck: {
-    urls: ["https://www.hsck01.net", "https://hsck01.net", "https://x99dh.cc", "https://x99dh.one", "https://x99dh.net", "https://x99dh.lat"]
-  },
   madou: {
     urls: ["https://madou.club", "https://dash.madou.club"]
   },
   pinksnake: {
     urls: ["https://pinksnake.cc"]
-  },
-  guaguale: {
-    urls: ["https://91nb4.shop", "https://glhifj9.xn--42coaf0dt4cvgm6e.xyz", "https://91dscg.com", "https://jump-a.keepmovingforward.top", "https://grandeleite.shop:4323", "https://xn--21bv6a4b2aycg.com:4323", "https://www.91ggl.com", "https://jugesax.kutazes.cc"]
   },
   chengguo: {
     urls: ["https://chengguodj.com"]
@@ -317,17 +295,11 @@ var index_config_default = {
       {"key": "nodejs_js", "name": "📦 本地JS", "enable": false},
       {"key": "nodejs_alist_ceshi", "name": "♻️ Alist 测试", "enable": true},
       {"key": "nodejs_getav", "name": "🔞GetAV", "enable": true},
-      {"key": "nodejs_yeshe", "name": "🔞夜社短剧", "enable": true},
       {"key": "nodejs_twixive", "name": "🔞TwiXive", "enable": true},
-      {"key": "nodejs_heiliao", "name": "🔞51黑料", "enable": true},
       {"key": "nodejs_chigua", "name": "🔞51吃瓜", "enable": true},
-      {"key": "nodejs_duanju", "name": "🔞聚合短剧", "enable": true},
-      {"key": "nodejs_kissjav", "name": "🔞KissJAV", "enable": true},
       {"key": "nodejs_chengguo", "name": "🔞橙果短剧", "enable": true},
-      {"key": "nodejs_guaguale", "name": "🔞瓜刮乐", "enable": true},
       {"key": "nodejs_pinksnake", "name": "🔞粉蛇短视频", "enable": true},
       {"key": "nodejs_madou", "name": "🔞麻豆社", "enable": true},
-      {"key": "nodejs_hsck", "name": "🔞黄色仓库", "enable": true},
       {"key": "nodejs_rouvideo", "name": "🔞肉视频", "enable": true},
       {"key": "nodejs_porncgw", "name": "🔞porn吃瓜网", "enable": true},
       {"key": "nodejs_baseset", "name": "⚙️ 配置中心", "enable": true},
