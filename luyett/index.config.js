@@ -135,6 +135,9 @@ var index_config_default = {
   guazi: {
     urls: ["https://api.bp7kprw.com/Pc", "https://sdapi.cfxyr5z.com/Pc", "http://sdapi.cfxyr5z.com/Pc", "https://api.yamkxn4.com/Pc"]
   },
+  hanxiaoquan: {
+    urls: ["https://hanxiaoquan.hanju.workers.dev"]
+  },
   bahao: {
     urls: ["https://www.bahaotv.com"]
   },
@@ -295,6 +298,7 @@ var index_config_default = {
       {"key": "nodejs_keke", "name": "🎬可可影视", "enable": true},
       {"key": "nodejs_dbku", "name": "🎬独播库", "enable": true},
       {"key": "nodejs_bahao", "name": "🎬八号影视", "enable": true},
+      {"key": "nodejs_hanxiaoquan", "name": "🎬韩小圈", "enable": true},
       {"key": "nodejs_aggduanju", "name": "🎬聚合短剧", "enable": true},
       {"key": "nodejs_quanwang", "name": "🎬聚合采集", "enable": true},
       {"key": "nodejs_bili_all", "name": "🎬 哔哩哔哩", "enable": true},
