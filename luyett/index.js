@@ -26399,7 +26399,7 @@ async function dyHosts(req) {
       if (cfg && cfg.length) urls = cfg;
     } catch (e) {}
   }
-  urls = (urls && urls.length ? urls : ["https://www.6vdy.org"])
+  urls = (urls && urls.length ? urls : ["https://www.6vdy.org", "https://www.xb6v.com"])
     .map(function (u) { return String(u).replace(/\/+$/, ""); });
   var ordered = urls.slice();
   if (urls.length > 1) {

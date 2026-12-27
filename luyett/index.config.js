@@ -109,7 +109,7 @@ var index_config_default = {
     urls: ["https://www.hdmoli.com", "https://www.hdmoli.pro"]
   },
   dy6v: {
-    urls: ["https://www.6vdy.org"]
+    urls: ["https://www.6vdy.org", "https://www.xb6v.com"]
   },
   lxyy: {
     urls: ["https://tv.lxyy.club"]
@@ -317,8 +317,8 @@ var index_config_default = {
       {"key": "nodejs_dudb", "name": "📁 本地DB", "enable": false},
       {"key": "nodejs_js", "name": "📦 本地JS", "enable": false},
       {"key": "nodejs_alist_ceshi", "name": "♻️ Alist 测试", "enable": true},
-      {"key": "nodejs_getav", "name": "🔞GetAV", "enable": true},
       {"key": "nodejs_twixive", "name": "🔞TwiXive", "enable": true},
+      {"key": "nodejs_getav", "name": "🔞GetAV", "enable": true},
       {"key": "nodejs_chigua", "name": "🔞51吃瓜", "enable": true},
       {"key": "nodejs_chengguo", "name": "🔞橙果短剧", "enable": true},
       {"key": "nodejs_pinksnake", "name": "🔞粉蛇短视频", "enable": true},
