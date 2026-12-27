@@ -126,6 +126,9 @@ var index_config_default = {
   vivy: {
     urls: ["https://vivyv.com"]
   },
+  xgcartoon: {
+    urls: ["https://www.xgcartoon.com"]
+  },
   fktv: {
     urls: ["https://m.fktv.me", "https://fktv.me"]
   },
@@ -279,6 +282,7 @@ var index_config_default = {
       {"key": "nodejs_mogo", "name": "🎬 蘑菇影视", "enable": true},
       {"key": "nodejs_kankanya", "name": "🎬 看看鸭", "enable": true},
       {"key": "nodejs_vivy", "name": "🎬 vivy追番", "enable": true},
+      {"key": "nodejs_xgcartoon", "name": "🎬西瓜卡通", "enable": true},
       {"key": "nodejs_fktv", "name": "🎬 凡客TV", "enable": true},
       {"key": "nodejs_aizj", "name": "🎬 爱追剧", "enable": true},
       {"key": "nodejs_guazi", "name": "🎬 瓜子影视", "enable": true},
