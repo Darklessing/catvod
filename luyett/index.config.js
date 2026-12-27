@@ -108,6 +108,9 @@ var index_config_default = {
   hdmoli: {
     urls: ["https://www.hdmoli.com", "https://www.hdmoli.pro"]
   },
+  dy6v: {
+    urls: ["https://www.6vdy.org"]
+  },
   lxyy: {
     urls: ["https://tv.lxyy.club"]
   },
@@ -226,6 +229,15 @@ var index_config_default = {
   xvideos: {
     urls: ["https://www.xvideos.com"]
   },
+  av18: {
+    urls: ["https://18av.mm-cg.com"]
+  },
+  porn87: {
+    urls: ["https://porn87.com", "https://porn87.tv"]
+  },
+  goodav: {
+    urls: ["https://goodav17.com"]
+  },
   rouvideo: {
     urls: ["https://rou.video"]
   },
@@ -275,6 +287,7 @@ var index_config_default = {
       {"key": "nodejs_gyweb", "name": "☁️ 观影视界", "enable": true},
       {"key": "nodejs_lxyy", "name": "☁️ 洛雪聚合", "enable": true},
       {"key": "nodejs_hdmoli", "name": "☁️HDmoli", "enable": true},
+      {"key": "nodejs_dy6v", "name": "☁️6v电影", "enable": true},
       {"key": "nodejs_sm3", "name": "☁️ 久久短剧", "enable": true},
       {"key": "nodejs_dongpian", "name": "🎬 懂片帝", "enable": true},
       {"key": "nodejs_duse", "name": "🎬 毒舌电影", "enable": true},
@@ -314,6 +327,9 @@ var index_config_default = {
       {"key": "nodejs_porncgw", "name": "🔞porn吃瓜网", "enable": true},
       {"key": "nodejs_xhongyan", "name": "🔞X红颜", "enable": true},
       {"key": "nodejs_xvideos", "name": "🔞XVideos", "enable": true},
+      {"key": "nodejs_av18", "name": "🔞18AV", "enable": true},
+      {"key": "nodejs_porn87", "name": "🔞Porn87", "enable": true},
+      {"key": "nodejs_goodav", "name": "🔞正妹AV", "enable": true},
       {"key": "nodejs_baseset", "name": "⚙️ 配置中心", "enable": true},
       {"key": "nodejs_push", "name": "🚀 手动推送", "enable": true}
     ]
