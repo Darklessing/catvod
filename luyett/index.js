@@ -15620,8 +15620,12 @@ var duseSpider, duseUrlsRoute, duseExports = {}, duseMod = W(() => {
   }
   function duseAbsPic(base, pic) {
     if (!pic) return "";
-    if (/^https?:\/\//i.test(pic)) return pic;
-    return base + (pic.charAt(0) === "/" ? pic : "/" + pic);
+    if (/^https?:\/\//i.test(pic)) {
+      var m = pic.match(/^https?:\/\/[^/]+(\/.*)$/);
+      if (m && pic.indexOf("/vod1/") >= 0) return "https://vres.crw279.com" + m[1];
+      return pic;
+    }
+    return "https://vres.crw279.com" + (pic.charAt(0) === "/" ? pic : "/" + pic);
   }
   function duseParseCards(html, base) {
     var out = [];
