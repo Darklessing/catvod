@@ -263,7 +263,13 @@ var index_config_default = {
     urls: ["https://pinksnake.cc"]
   },
   chengguo: {
-    urls: ["https://chengguodj.com"]
+    urls: ["https://chengguodj.com", "https://qwe.yvjkxmnm.cc", "https://g42s.yvjkxmnm.cc", "https://14d.yvjkxmnm.cc"]
+  },
+  yeguo: {
+    urls: ["https://yeguo7.net"]
+  },
+  youzi: {
+    urls: ["https://yzdju1.lol", "https://youzidj.com"]
   },
   passcode: {
     enter: "99",
@@ -342,6 +348,8 @@ var index_config_default = {
       {"key": "nodejs_getav", "name": "🔞 GetAV", "enable": true},
       {"key": "nodejs_chigua", "name": "🔞 51吃瓜", "enable": true},
       {"key": "nodejs_chengguo", "name": "🔞 橙果短剧", "enable": true},
+       {"key": "nodejs_yeguo", "name": "🔞 野果短剧", "enable": true},
+       {"key": "nodejs_youzi", "name": "🔞 柚子短剧", "enable": true},
       {"key": "nodejs_pinksnake", "name": "🔞 粉蛇短视频", "enable": true},
       {"key": "nodejs_madou", "name": "🔞 麻豆社", "enable": true},
       {"key": "nodejs_rouvideo", "name": "🔞 肉视频", "enable": true},
