@@ -157,7 +157,7 @@ var index_config_default = {
     urls: ["https://www.dbku.tv"]
   },
   keke: {
-    urls: ["https://www.kkys20.com", "https://vres.jzxjlj.com"]
+    urls: ["https://www.kkys20.com", "https://vres.crw279.com"]
   },
   movtor: {
     urls: ["https://vipmov.cc"]
@@ -323,7 +323,6 @@ var index_config_default = {
       {"key": "nodejs_yhmanju", "name": "🎬 樱花漫剧", "enable": true},
       {"key": "nodejs_aggduanju", "name": "🎬 聚合短剧", "enable": true},
       {"key": "nodejs_quanwang", "name": "🎬 聚合采集", "enable": true},
-      {"key": "nodejs_bili_all", "name": "🎬 哔哩哔哩", "enable": true},
       {"key": "nodejs_ximalaya", "name": "🎧 喜马拉雅", "enable": true},
       {"key": "nodejs_qingting", "name": "🎧 蜻蜓FM", "enable": true},
       {"key": "nodejs_tingyou", "name": "🎧 听友听书", "enable": true},
@@ -367,7 +366,7 @@ var index_config_default = {
     ],
     format: "xml",
     autoPush: true,
-    autoPushBlacklist: ["bili_all", "bili_official", "88kanqiu", "live"],
+    autoPushBlacklist: ["bili_official", "88kanqiu", "live"],
     sourceStrategy: {
       mode: "builtin_first",
       publicDelayMs: 500,
@@ -423,10 +422,6 @@ var index_config_default = {
     base_url: "http://127.0.0.1:4567",
     token: "",
     custom_classes: ""
-  },
-  bilibili: {
-    cookie: "",
-    classes: ""
   },
   color: [
     {
