@@ -120,6 +120,9 @@ var index_config_default = {
   ppnix: {
     urls: ["https://www.ppnix.com"]
   },
+  kvms: {
+    urls: ["https://www.4kvms.com"]
+  },
   mogo: {
     urls: ["https://www.5o5k.com"]
   },
@@ -283,6 +286,8 @@ var index_config_default = {
   sites: {
     list: [
       {"key": "nodejs_douban", "name": "☘️ 豆瓣", "enable": true},
+      {"key": "nodejs_baseset", "name": "⚙️ 配置中心", "enable": true},
+      {"key": "nodejs_261228", "name": "📅 261228", "enable": true},
       {"key": "nodejs_wanoujuhe", "name": "☁️ 玩偶", "enable": true},
       {"key": "nodejs_wouniu", "name": "☁️ 蜗牛", "enable": true},
       {"key": "nodejs_filejin", "name": "☁️ 观影", "enable": true},
@@ -301,6 +306,7 @@ var index_config_default = {
       {"key": "nodejs_dongpian", "name": "🎬 懂片帝", "enable": true},
       {"key": "nodejs_duse", "name": "🎬 毒舌电影", "enable": true},
       {"key": "nodejs_ppnix", "name": "🎬 PPnix", "enable": true},
+      {"key": "nodejs_kvms", "name": "🎬 4K影视", "enable": true},
       {"key": "nodejs_mogo", "name": "🎬 蘑菇影视", "enable": true},
       {"key": "nodejs_cuptgr", "name": "🎬 茶杯虎", "enable": true},
       {"key": "nodejs_kankanya", "name": "🎬 看看鸭", "enable": true},
@@ -342,7 +348,6 @@ var index_config_default = {
       {"key": "nodejs_av18", "name": "🔞 18AV", "enable": true},
       {"key": "nodejs_porn87", "name": "🔞 Porn87", "enable": true},
       {"key": "nodejs_goodav", "name": "🔞 正妹AV", "enable": true},
-      {"key": "nodejs_baseset", "name": "⚙️ 配置中心", "enable": true},
       {"key": "nodejs_push", "name": "🚀 手动推送", "enable": true}
     ]
   },
