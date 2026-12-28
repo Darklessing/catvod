@@ -132,6 +132,9 @@ var index_config_default = {
   kankanya: {
     urls: ["https://www.kankanya.me", "https://www.kankanya.cc"]
   },
+  ysdq: {
+    urls: ["https://yingshidaquan.top"]
+  },
   vivy: {
     urls: ["https://vivyv.com"]
   },
@@ -310,6 +313,7 @@ var index_config_default = {
       {"key": "nodejs_mogo", "name": "🎬 蘑菇影视", "enable": true},
       {"key": "nodejs_cuptgr", "name": "🎬 茶杯虎", "enable": true},
       {"key": "nodejs_kankanya", "name": "🎬 看看鸭", "enable": true},
+      {"key": "nodejs_ysdq", "name": "🎬 影视大全", "enable": true},
       {"key": "nodejs_vivy", "name": "🎬 vivy追番", "enable": true},
       {"key": "nodejs_xgcartoon", "name": "🎬 西瓜卡通", "enable": true},
       {"key": "nodejs_fktv", "name": "🎬 凡客TV", "enable": true},
