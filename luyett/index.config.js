@@ -132,11 +132,23 @@ var index_config_default = {
   kankanya: {
     urls: ["https://www.kankanya.me", "https://www.kankanya.cc"]
   },
+  bttwo: {
+    urls: ["https://www.bttwoo.org", "https://www.bttwo.life"]
+  },
+  dami: {
+    urls: ["https://dmyy5.com"]
+  },
   ysdq: {
     urls: ["https://yingshidaquan.top"]
   },
   vivy: {
     urls: ["https://vivyv.com"]
+  },
+  luman: {
+    urls: ["https://www.lmm21.com", "https://m.lm6.net"]
+  },
+  dm84: {
+    urls: ["https://dm84.top", "https://dm84.vip"]
   },
   xgcartoon: {
     urls: ["https://www.xgcartoon.com"]
@@ -296,7 +308,7 @@ var index_config_default = {
     list: [
       {"key": "nodejs_douban", "name": "☘️ 豆瓣", "enable": true},
       {"key": "nodejs_baseset", "name": "⚙️ 配置中心", "enable": true},
-      {"key": "nodejs_261228", "name": "📅 261228", "enable": true},
+      {"key": "nodejs_261229", "name": "📅 261229", "enable": true},
       {"key": "nodejs_wanoujuhe", "name": "☁️ 玩偶", "enable": true},
       {"key": "nodejs_wouniu", "name": "☁️ 蜗牛", "enable": true},
       {"key": "nodejs_filejin", "name": "☁️ 观影", "enable": true},
@@ -319,8 +331,12 @@ var index_config_default = {
       {"key": "nodejs_mogo", "name": "🎬 蘑菇影视", "enable": true},
       {"key": "nodejs_cuptgr", "name": "🎬 茶杯虎", "enable": true},
       {"key": "nodejs_kankanya", "name": "🎬 看看鸭", "enable": true},
+      {"key": "nodejs_bttwo", "name": "🎬 两个BT", "enable": true},
+      {"key": "nodejs_dami", "name": "🎬 大米星球", "enable": true},
       {"key": "nodejs_ysdq", "name": "🎬 影视大全", "enable": true},
       {"key": "nodejs_vivy", "name": "🎬 vivy追番", "enable": true},
+      {"key": "nodejs_luman", "name": "🎬 路漫漫", "enable": true},
+      {"key": "nodejs_dm84", "name": "🎬 动漫巴士", "enable": true},
       {"key": "nodejs_xgcartoon", "name": "🎬 西瓜卡通", "enable": true},
       {"key": "nodejs_fktv", "name": "🎬 凡客TV", "enable": true},
       {"key": "nodejs_aizj", "name": "🎬 爱追剧", "enable": true},
