@@ -285,7 +285,7 @@ var index_config_default = {
     url: "https://t.me",
     count: 2,
     enableImage: false,
-    homeChannelUsername: ["ucquark", "Panzi88com"],
+    homeChannelUsername: ["ucquark", "Panzi88com", "rbzhwpzy"],
     channelUsername: ["Quark_TV", "baidu_tv", "yunpanuc", "yunpanxunlei", "xunlei_tv"],
     channelRemark: {}
   },
