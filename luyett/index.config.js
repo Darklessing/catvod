@@ -177,9 +177,6 @@ var index_config_default = {
   movtor: {
     urls: ["https://vipmov.cc"]
   },
-  yhmanju: {
-    urls: ["https://yhmanju.com"]
-  },
   aggduanju: {
     urls: ["https://freevideo.zqqds.cn", "https://api-store.qmplaylet.com", "https://mbd.baidu.com", "https://new.tianjinzhitongdaohe.com", "https://api.drama.9ddm.com", "https://xifan-api-cn.youlishipin.com", "http://read.api.duodutek.com", "https://sv.baidu.com", "https://api.app.gxshxy.com", "https://djw123.com", "https://minidrama-api.contentchina.com", "https://www.duanju55.com"]
   },
@@ -346,7 +343,6 @@ var index_config_default = {
       {"key": "nodejs_dbku", "name": "🎬 独播库", "enable": true},
       {"key": "nodejs_bahao", "name": "🎬 八号影视", "enable": true},
       {"key": "nodejs_hanxiaoquan", "name": "🎬 韩小圈", "enable": true},
-      {"key": "nodejs_yhmanju", "name": "🎬 樱花漫剧", "enable": true},
       {"key": "nodejs_aggduanju", "name": "🎬 聚合短剧", "enable": true},
       {"key": "nodejs_quanwang", "name": "🎬 聚合采集", "enable": true},
       {"key": "nodejs_ximalaya", "name": "🎧 喜马拉雅", "enable": true},
