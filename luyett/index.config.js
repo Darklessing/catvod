@@ -61,37 +61,31 @@ var index_config_default = {
     password: ""
   },
   muou: {
-    urls: ["https://333.333291.xyz", "https://666.666291.xyz", "https://www.muoua.top"]
+    urls: ["https://www.muoua.top", "https://333.333291.xyz", "https://123.666291.xyz", "https://666.666291.xyz"]
   },
   wogg: {
-    urls: ["https://wogg.333232.xyz", "https://wogg.xxooo.cf", "https://woggpan.888484.xyz", "https://www.wogg.lol", "https://www.wogg.one"]
+    urls: ["https://www.wogg.net", "https://woggpan.888484.xyz"]
   },
   leijing: {
     urls: ["https://www.leijing1.com", "https://leijing1.com", "https://www.leijing.xyz"]
   },
   duoduo: {
-    urls: ["https://tv.214521.xyz", "https://tv.yydsys.cc", "https://tv.yydsys.top"]
-  },
-  zhizhen: {
-    urls: ["http://www.miqk.cc", "https://mihdr.top", "https://www.mihdr.top", "https://www.miqk.cc", "https://www.zhizhenpan.fun", "https://xiaomi666.fun", "https://xiaomiai.site"]
+    urls: ["https://tv.yydsys.cc", "https://pan.yydsys.de", "https://tv.214521.xyz", "https://yydsys.de5.net"]
   },
   ouge: {
-    urls: ["https://woog.430520.xyz", "https://woog.nxog.eu.org", "https://woog.nxog.fun"]
+    urls: ["https://woog.430520.xyz", "https://woog.nxog.eu.org", "https://ogkk.nxog.eu.org"]
   },
   labi: {
-    urls: ["http://feimo.fun", "http://fmao.shop", "http://fmao.site", "http://xiaocge.fun", "http://xiaocgege.shop", "https://feimao666.fun"]
+    urls: ["http://tvpanpan.site", "https://www.mmpanpan.site"]
   },
   kuaiying: {
-    urls: ["http://38.76.197.172:12521", "http://xsayang.fun:12512"]
+    urls: ["http://xsayang.fun:12512", "http://38.76.197.172:12521", "http://103.40.14.172:12512"]
   },
   huban: {
-    urls: ["http://38.76.197.172:16969", "http://xhban.xyz:20720"]
-  },
-  erxiao: {
-    urls: ["https://www.2xiaopan.top/", "https://2xiaopan.top/", "https://www.erxiaozhan.top/", "https://www.2xiaozhan.top/", "https://wexwp.cc/"]
+    urls: ["http://xhban.xyz", "http://xhban.xyz:20720", "http://38.76.197.172:16969", "http://103.40.14.172:16968"]
   },
   shandian: {
-    urls: ["http://shandian.blog", "https://sd.sduc.site"]
+    urls: ["http://sd.sduc.site", "http://shandian.blog"]
   },
   wouniu: {
     urls: ["https://wn4k.com"]
@@ -140,9 +134,6 @@ var index_config_default = {
   },
   ysdq: {
     urls: ["https://yingshidaquan.top"]
-  },
-  vivy: {
-    urls: ["https://vivyv.com"]
   },
   luman: {
     urls: ["https://www.lmm21.com", "https://m.lm6.net"]
@@ -308,7 +299,6 @@ var index_config_default = {
       {"key": "nodejs_261229", "name": "📅 261229", "enable": true},
       {"key": "nodejs_wanoujuhe", "name": "☁️ 玩偶", "enable": true},
       {"key": "nodejs_wouniu", "name": "☁️ 蜗牛", "enable": true},
-      {"key": "nodejs_filejin", "name": "☁️ 观影", "enable": true},
       {"key": "nodejs_jying", "name": "☁️ 聚影", "enable": true},
       {"key": "nodejs_pansou", "name": "☁️ 盘搜", "enable": true},
       {"key": "nodejs_tgsou", "name": "☁️ TG搜", "enable": true},
@@ -331,7 +321,6 @@ var index_config_default = {
       {"key": "nodejs_bttwo", "name": "🎬 两个BT", "enable": true},
       {"key": "nodejs_dami", "name": "🎬 大米星球", "enable": true},
       {"key": "nodejs_ysdq", "name": "🎬 影视大全", "enable": true},
-      {"key": "nodejs_vivy", "name": "🎬 vivy追番", "enable": true},
       {"key": "nodejs_luman", "name": "🎬 路漫漫", "enable": true},
       {"key": "nodejs_dm84", "name": "🎬 动漫巴士", "enable": true},
       {"key": "nodejs_xgcartoon", "name": "🎬 西瓜卡通", "enable": true},
