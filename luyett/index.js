@@ -22849,12 +22849,25 @@ async function tyHosts(req) {
       if (cfg && cfg.length) urls = cfg;
     } catch (e) {}
   }
-  urls = (urls && urls.length ? urls : ["https://tingyou.fm", "https://appp.fdhtbz.cn/api/h5/listening", "https://tingyou.fm/listening-api"])
-    .map(function (u) { return String(u).replace(/\/+$/, ""); });
+  urls = (urls && urls.length ? urls
+    : ["https://tingyouba.com", "https://tingyouba.com/listening-api", "https://tingyoufm.com/listening-api"])
+    .map(function (u) { return String(u).replace(/\/+$/, ""); })
+    // 旧域名已失效(tingyou.fm 跳转丢 API 路径、appp 接口 404)，saved 旧列表自动迁移
+    .map(function (u) {
+      if (u === "https://tingyou.fm" || u === "http://tingyou.fm") return "https://tingyouba.com";
+      if (/^https?:\/\/tingyou\.fm\/listening-api$/.test(u)) return "https://tingyouba.com/listening-api";
+      return u;
+    })
+    .filter(function (u) { return u.indexOf("appp.fdhtbz.cn") < 0; });
+  var apiHosts = urls.slice(1);
+  if (apiHosts.indexOf("https://tingyouba.com/listening-api") < 0)
+    apiHosts.push("https://tingyouba.com/listening-api");
+  if (apiHosts.indexOf("https://tingyoufm.com/listening-api") < 0)
+    apiHosts.push("https://tingyoufm.com/listening-api");
+  apiHosts = apiHosts.filter(function (u, i) { return apiHosts.indexOf(u) === i; });
   return {
-    base: urls[0] || "https://tingyou.fm",
-    apiHosts: urls.slice(1).length ? urls.slice(1)
-      : ["https://appp.fdhtbz.cn/api/h5/listening", "https://tingyou.fm/listening-api"]
+    base: urls[0] || "https://tingyouba.com",
+    apiHosts: apiHosts
   };
 }
 function tyBlocked(text) {
@@ -22867,31 +22880,44 @@ function tyPic(url) {
   return url.indexOf("//") === 0 ? "https:" + url : url;
 }
 async function tyApi(hosts, method, path, body, preferProxy, timeoutMs) {
+  // 全部 API 域名并行竞速，首个返回合法 JSON 的胜出（自动选最快，死域名不阻塞）
   var list = hosts.apiHosts.slice();
-  if (preferProxy) list.reverse();
-  for (var i = 0; i < list.length; i++) {
-    var ctrl = new AbortController();
-    var timer = setTimeout(function () { ctrl.abort(); }, timeoutMs || 5000);
-    try {
-      var opts = {
-        method: method, signal: ctrl.signal,
-        headers: {
-          "User-Agent": TY_UA, Referer: hosts.base + "/", Origin: hosts.base,
-          Accept: "application/json, text/plain, */*"
-        }
-      };
-      if (method === "POST") {
-        opts.headers["Content-Type"] = "application/json";
-        opts.body = JSON.stringify(body || {});
-      }
-      var r = await fetch(list[i] + "/" + path.replace(/^\/+/, ""), opts);
-      if (r.status !== 200) continue;
-      var text = (await r.text()).trim();
-      if (text && (text[0] === "{" || text[0] === "[")) return JSON.parse(text);
-    } catch (e) {}
-    finally { clearTimeout(timer); }
-  }
-  return {};
+  if (!list.length) return {};
+  return new Promise(function (resolve) {
+    var done = false, failed = 0;
+    var ctrls = list.map(function () { return new AbortController(); });
+    function finish(val) {
+      if (done) return;
+      done = true;
+      ctrls.forEach(function (c) { try { c.abort(); } catch (e) {} });
+      resolve(val);
+    }
+    list.forEach(function (host, i) {
+      var timer = setTimeout(function () { try { ctrls[i].abort(); } catch (e) {} }, timeoutMs || 5000);
+      (async function () {
+        try {
+          var opts = {
+            method: method, signal: ctrls[i].signal,
+            headers: {
+              "User-Agent": TY_UA, Referer: hosts.base + "/", Origin: hosts.base,
+              Accept: "application/json, text/plain, */*"
+            }
+          };
+          if (method === "POST") {
+            opts.headers["Content-Type"] = "application/json";
+            opts.body = JSON.stringify(body || {});
+          }
+          var r = await fetch(host + "/" + path.replace(/^\/+/, ""), opts);
+          if (r.status !== 200) throw new Error("http " + r.status);
+          var text = (await r.text()).trim();
+          if (!text || (text[0] !== "{" && text[0] !== "[")) throw new Error("not json");
+          finish(JSON.parse(text));
+        } catch (e) {
+          if (++failed >= list.length) finish({});
+        } finally { clearTimeout(timer); }
+      })();
+    });
+  });
 }
 function tyItems(raw) {
   var items = [];
@@ -22919,7 +22945,7 @@ async function tyListPage(hosts, cat, subType, sort, page, status) {
   if (cat) params.set("cat", cat);
   if (subType) params.set("type", subType);
   if (status !== "" && status !== undefined && status !== null) params.set("status", String(status));
-  var data = await tyApi(hosts, "GET", "category?" + params.toString(), null, false, 5000);
+  var data = await tyApi(hosts, "GET", "category?" + params.toString(), null, false, 10000);
   var items = tyItems(data && data.data);
   return {
     page: page, pagecount: Math.max(1, parseInt(data && data.pages || 1, 10) || 1),
@@ -22980,15 +23006,15 @@ tingyouSpider = {
       var hosts = await tyHosts(req);
       var vid = String(body.id || "").split(",")[0].trim();
       if (!vid) return { list: [] };
-      var album = await tyApi(hosts, "GET", "album/" + vid, null, false, 3000);
-      if (!album || !album.id) album = await tyApi(hosts, "GET", "album/" + vid, null, true, 3000);
+      var album = await tyApi(hosts, "GET", "album/" + vid, null, false, 6000);
+      if (!album || !album.id) album = await tyApi(hosts, "GET", "album/" + vid, null, true, 6000);
       if (!album || !album.id) return { list: [] };
       var title = String(album.title || "").trim();
       if (tyBlocked(title)) return { list: [] };
       var totalCount = parseInt(album.count || 0, 10) || 0;
       var chapters = [];
       if (totalCount <= 400) {
-        var data = await tyApi(hosts, "GET", "chapters/" + vid, null, true, 2000);
+        var data = await tyApi(hosts, "GET", "chapters/" + vid, null, true, 6000);
         (data && data.chapters || []).forEach(function (c) {
           if (c.index === undefined || c.index === null) return;
           chapters.push({ index: parseInt(c.index, 10),
@@ -23036,7 +23062,7 @@ tingyouSpider = {
       var page = Math.max(1, parseInt(body.page || 1, 10) || 1);
       var kw = String(body.wd || "").trim();
       if (!kw || tyBlocked(kw)) return { list: [], page: page, pagecount: 1, limit: 20, total: 0 };
-      var data = await tyApi(hosts, "POST", "search", { keyword: kw, page: page }, false, 5000);
+      var data = await tyApi(hosts, "POST", "search", { keyword: kw, page: page }, false, 10000);
       var items = tyItems(data && (data.results || data.data)).filter(function (v) { return v.vod_name.indexOf(kw) >= 0; });
       return {
         list: items, page: page,
@@ -23052,7 +23078,7 @@ tingyouSpider = {
       var albumId = cut >= 0 ? rawId.slice(0, cut) : rawId;
       var chapterIdx = cut >= 0 ? parseInt(rawId.slice(cut + 1), 10) || 1 : 1;
       var data = await tyApi(hosts, "POST", "play",
-        { album_id: String(albumId), chapter_idx: chapterIdx }, false, 6000);
+        { album_id: String(albumId), chapter_idx: chapterIdx }, false, 10000);
       var playUrl = data && String(data.play_url || "").trim();
       var header = { "User-Agent": TY_UA, Referer: hosts.base + "/", Origin: hosts.base };
       if (playUrl && playUrl.indexOf("http") === 0) {

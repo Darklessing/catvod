@@ -218,7 +218,7 @@ var index_config_default = {
     urls: ["https://m.qingting.fm", "https://webapi.qtfm.cn", "https://search.qtfm.cn"]
   },
   tingyou: {
-    urls: ["https://tingyou.fm", "https://appp.fdhtbz.cn/api/h5/listening", "https://tingyou.fm/listening-api"]
+    urls: ["https://tingyouba.com", "https://tingyouba.com/listening-api", "https://tingyoufm.com/listening-api"]
   },
   kanqiu9580: {
     urls: ["https://www.9580.cc"]
