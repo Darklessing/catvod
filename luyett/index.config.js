@@ -293,7 +293,7 @@ var index_config_default = {
     list: [
       {"key": "nodejs_douban", "name": "☘️ 豆瓣", "enable": true},
       {"key": "nodejs_baseset", "name": "⚙️ 配置中心", "enable": true},
-      {"key": "nodejs_261229", "name": "📅 261229", "enable": true},
+      {"key": "nodejs_261230", "name": "📅 261230", "enable": true},
       {"key": "nodejs_wanoujuhe", "name": "☁️ 玩偶", "enable": true},
       {"key": "nodejs_wouniu", "name": "☁️ 蜗牛", "enable": true},
       {"key": "nodejs_jying", "name": "☁️ 聚影", "enable": true},
