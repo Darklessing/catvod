@@ -135,6 +135,9 @@ var index_config_default = {
   kuke: {
     urls: ["https://www.kukedy6.com", "https://www.kukedy7.com", "https://www.kukedy8.com"]
   },
+  jszj: {
+    urls: ["https://jisuzhuiju.com", "https://www.jisuzhuiju.com"]
+  },
   cuptgr: {
     urls: ["https://cuptgr.com"]
   },
@@ -274,6 +277,9 @@ var index_config_default = {
   anwang: {
     urls: ["https://h5.rykamuzw.ink", "https://guussgj.lzrjtdp3.cc"]
   },
+  newav: {
+    urls: ["https://newav.co", "https://www.newav.co"]
+  },
   rouvideo: {
     urls: ["https://rou.video"]
   },
@@ -347,6 +353,7 @@ var index_config_default = {
       {"key": "nodejs_kuke", "name": "🎬 酷客影院", "enable": true},
       {"key": "nodejs_uukan", "name": "🎬 优优影视", "enable": true},
       {"key": "nodejs_mogo", "name": "🎬 蘑菇影视", "enable": true},
+      {"key": "nodejs_jszj", "name": "🎬 极速追剧", "enable": true},
       {"key": "nodejs_dami", "name": "🎬 大米星球", "enable": true},
       {"key": "nodejs_ysdq", "name": "🎬 影视大全", "enable": true},
       {"key": "nodejs_bahao", "name": "🎬 八号影视", "enable": true},
@@ -385,6 +392,7 @@ var index_config_default = {
       {"key": "nodejs_goodav", "name": "🔞 正妹AV", "enable": true},
       {"key": "nodejs_caomei", "name": "🔞 草莓视频", "enable": true},
       {"key": "nodejs_anwang", "name": "🔞 暗网天堂", "enable": true},
+      {"key": "nodejs_newav", "name": "🔞 NewAV", "enable": true},
       {"key": "nodejs_push", "name": "🚀 手动推送", "enable": true}
     ]
   },
