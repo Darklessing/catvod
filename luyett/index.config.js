@@ -132,6 +132,9 @@ var index_config_default = {
   ddz: {
     urls: ["https://dandanzan.net", "https://www.dandanzan.net"]
   },
+  kuke: {
+    urls: ["https://www.kukedy6.com", "https://www.kukedy7.com", "https://www.kukedy8.com"]
+  },
   cuptgr: {
     urls: ["https://cuptgr.com"]
   },
@@ -341,6 +344,7 @@ var index_config_default = {
       {"key": "nodejs_fktv", "name": "🎬 凡客TV", "enable": true},
       {"key": "nodejs_bttwo", "name": "🎬 两个BT", "enable": true},
       {"key": "nodejs_duse", "name": "🎬 毒舌电影", "enable": true},
+      {"key": "nodejs_kuke", "name": "🎬 酷客影院", "enable": true},
       {"key": "nodejs_uukan", "name": "🎬 优优影视", "enable": true},
       {"key": "nodejs_mogo", "name": "🎬 蘑菇影视", "enable": true},
       {"key": "nodejs_dami", "name": "🎬 大米星球", "enable": true},
