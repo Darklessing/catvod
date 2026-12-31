@@ -114,11 +114,23 @@ var index_config_default = {
   ppnix: {
     urls: ["https://www.ppnix.com"]
   },
+  pomo: {
+    urls: ["https://pomo.mom", "https://www.pomo.mom"]
+  },
+  uukan: {
+    urls: ["https://uukan.cc", "https://www.uukan.cc"]
+  },
   kvms: {
     urls: ["https://www.4kvms.com"]
   },
   mogo: {
     urls: ["https://www.5o5k.com"]
+  },
+  chuchun: {
+    urls: ["https://www.mspoultry.net", "https://mspoultry.net"]
+  },
+  ddz: {
+    urls: ["https://dandanzan.net", "https://www.dandanzan.net"]
   },
   cuptgr: {
     urls: ["https://cuptgr.com"]
@@ -253,6 +265,12 @@ var index_config_default = {
   goodav: {
     urls: ["https://goodav17.com"]
   },
+  caomei: {
+    urls: ["https://mapi.aecjmx.com"]
+  },
+  anwang: {
+    urls: ["https://h5.rykamuzw.ink", "https://guussgj.lzrjtdp3.cc"]
+  },
   rouvideo: {
     urls: ["https://rou.video"]
   },
@@ -293,7 +311,7 @@ var index_config_default = {
     list: [
       {"key": "nodejs_douban", "name": "☘️ 豆瓣", "enable": true},
       {"key": "nodejs_baseset", "name": "⚙️ 配置中心", "enable": true},
-      {"key": "nodejs_261230", "name": "📅 261230", "enable": true},
+      {"key": "nodejs_20261231", "name": "📅 20261231", "enable": true},
       {"key": "nodejs_wanoujuhe", "name": "☁️ 玩偶", "enable": true},
       {"key": "nodejs_wouniu", "name": "☁️ 蜗牛", "enable": true},
       {"key": "nodejs_jying", "name": "☁️ 聚影", "enable": true},
@@ -309,30 +327,34 @@ var index_config_default = {
       {"key": "nodejs_dy6v", "name": "☁️ 6v电影", "enable": true},
       {"key": "nodejs_sm3", "name": "☁️ 久久短剧", "enable": true},
       {"key": "nodejs_dongpian", "name": "🎬 懂片帝", "enable": true},
-      {"key": "nodejs_duse", "name": "🎬 毒舌电影", "enable": true},
       {"key": "nodejs_ppnix", "name": "🎬 PPnix", "enable": true},
-      {"key": "nodejs_kvms", "name": "🎬 4K影视", "enable": true},
-      {"key": "nodejs_mogo", "name": "🎬 蘑菇影视", "enable": true},
+      {"key": "nodejs_pomo", "name": "🎬 Pomo", "enable": true},
+      {"key": "nodejs_movtor", "name": "🎬 Movtor", "enable": true},
+      {"key": "nodejs_chuchun", "name": "🎬 初春吧", "enable": true},
+      {"key": "nodejs_ddz", "name": "🎬 蛋蛋赞", "enable": true},
       {"key": "nodejs_cuptgr", "name": "🎬 茶杯虎", "enable": true},
       {"key": "nodejs_kankanya", "name": "🎬 看看鸭", "enable": true},
+      {"key": "nodejs_aizj", "name": "🎬 爱追剧", "enable": true},
+      {"key": "nodejs_dbku", "name": "🎬 独播库", "enable": true},
+      {"key": "nodejs_hanxiaoquan", "name": "🎬 韩小圈", "enable": true},
+      {"key": "nodejs_kvms", "name": "🎬 4K影视", "enable": true},
+      {"key": "nodejs_fktv", "name": "🎬 凡客TV", "enable": true},
       {"key": "nodejs_bttwo", "name": "🎬 两个BT", "enable": true},
+      {"key": "nodejs_duse", "name": "🎬 毒舌电影", "enable": true},
+      {"key": "nodejs_uukan", "name": "🎬 优优影视", "enable": true},
+      {"key": "nodejs_mogo", "name": "🎬 蘑菇影视", "enable": true},
       {"key": "nodejs_dami", "name": "🎬 大米星球", "enable": true},
       {"key": "nodejs_ysdq", "name": "🎬 影视大全", "enable": true},
+      {"key": "nodejs_bahao", "name": "🎬 八号影视", "enable": true},
+      {"key": "nodejs_keke", "name": "🎬 可可影视", "enable": true},
+      {"key": "nodejs_guazi", "name": "🎬 瓜子影视", "enable": true},
+      {"key": "nodejs_aggduanju", "name": "🎬 聚合短剧", "enable": true},
+      {"key": "nodejs_quanwang", "name": "🎬 聚合采集", "enable": true},
       {"key": "nodejs_luman", "name": "🎬 路漫漫", "enable": true},
       {"key": "nodejs_dm84", "name": "🎬 动漫巴士", "enable": true},
       {"key": "nodejs_xgcartoon", "name": "🎬 西瓜卡通", "enable": true},
-      {"key": "nodejs_fktv", "name": "🎬 凡客TV", "enable": true},
-      {"key": "nodejs_aizj", "name": "🎬 爱追剧", "enable": true},
-      {"key": "nodejs_guazi", "name": "🎬 瓜子影视", "enable": true},
-      {"key": "nodejs_keke", "name": "🎬 可可影视", "enable": true},
-      {"key": "nodejs_movtor", "name": "🎬 Movtor", "enable": true},
-      {"key": "nodejs_dbku", "name": "🎬 独播库", "enable": true},
-      {"key": "nodejs_bahao", "name": "🎬 八号影视", "enable": true},
-      {"key": "nodejs_hanxiaoquan", "name": "🎬 韩小圈", "enable": true},
-      {"key": "nodejs_aggduanju", "name": "🎬 聚合短剧", "enable": true},
-      {"key": "nodejs_quanwang", "name": "🎬 聚合采集", "enable": true},
-      {"key": "nodejs_ximalaya", "name": "🎧 喜马拉雅", "enable": true},
       {"key": "nodejs_qingting", "name": "🎧 蜻蜓FM", "enable": true},
+      {"key": "nodejs_ximalaya", "name": "🎧 喜马拉雅", "enable": true},
       {"key": "nodejs_tingyou", "name": "🎧 听友听书", "enable": true},
       {"key": "nodejs_huashijie", "name": "📺 华视界直播", "enable": true},
       {"key": "nodejs_kanqiu9580", "name": "⚽ 9580看球", "enable": true},
@@ -357,6 +379,8 @@ var index_config_default = {
       {"key": "nodejs_av18", "name": "🔞 18AV", "enable": true},
       {"key": "nodejs_porn87", "name": "🔞 Porn87", "enable": true},
       {"key": "nodejs_goodav", "name": "🔞 正妹AV", "enable": true},
+      {"key": "nodejs_caomei", "name": "🔞 草莓视频", "enable": true},
+      {"key": "nodejs_anwang", "name": "🔞 暗网天堂", "enable": true},
       {"key": "nodejs_push", "name": "🚀 手动推送", "enable": true}
     ]
   },
