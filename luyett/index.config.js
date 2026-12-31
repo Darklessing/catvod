@@ -135,6 +135,12 @@ var index_config_default = {
   kuke: {
     urls: ["https://www.kukedy6.com", "https://www.kukedy7.com", "https://www.kukedy8.com"]
   },
+  qinghe: {
+    urls: ["https://qh3.movie1080.online", "https://qh2.movie1080.online", "https://qh1.movie1080.online", "https://ys3.qhdaohang.cn", "https://ys2.qhdaohang.cn", "https://movie.qhdaohang.cn"]
+  },
+  sszz: {
+    urls: ["https://sszzyy.com", "https://www.sszzyy.com"]
+  },
   jszj: {
     urls: ["https://jisuzhuiju.com", "https://www.jisuzhuiju.com"]
   },
@@ -155,6 +161,11 @@ var index_config_default = {
   },
   luman: {
     urls: ["https://www.lmm21.com", "https://m.lm6.net"]
+  },
+  animex: {
+    urls: ["https://animex.wang"],
+    username: "",
+    password: ""
   },
   dm84: {
     urls: ["https://dm84.top", "https://dm84.vip"]
@@ -185,6 +196,12 @@ var index_config_default = {
   },
   movtor: {
     urls: ["https://vipmov.cc"]
+  },
+  viptu: {
+    urls: ["https://www.viptu.com", "https://viptu.com"]
+  },
+  djg: {
+    urls: ["https://duanjugou.top", "https://www.duanjugou.top"]
   },
   aggduanju: {
     urls: ["https://freevideo.zqqds.cn", "https://api-store.qmplaylet.com", "https://mbd.baidu.com", "https://new.tianjinzhitongdaohe.com", "https://api.drama.9ddm.com", "https://xifan-api-cn.youlishipin.com", "http://read.api.duodutek.com", "https://sv.baidu.com", "https://api.app.gxshxy.com", "https://djw123.com", "https://minidrama-api.contentchina.com", "https://www.duanju55.com"]
@@ -280,6 +297,9 @@ var index_config_default = {
   newav: {
     urls: ["https://newav.co", "https://www.newav.co"]
   },
+  hongtao: {
+    urls: ["http://fhapi9.com/api.php/provide/vod/at/json", "https://heiliaozyapi.com/api.php/provide/vod/", "https://apidanaizi.com/api.php/provide/vod/", "https://jkunzyapi.com/api.php/provide/vod", "https://91md.me/api.php/provide/vod/", "https://lbapi9.com/api.php/provide/vod/", "https://xingba222.com/api.php/provide/vod/at/json", "https://155api.com/api.php/provide/vod/at/json"]
+  },
   rouvideo: {
     urls: ["https://rou.video"]
   },
@@ -334,11 +354,13 @@ var index_config_default = {
       {"key": "nodejs_lxyy", "name": "☁️ 洛雪聚合", "enable": true},
       {"key": "nodejs_hdmoli", "name": "☁️ HDmoli", "enable": true},
       {"key": "nodejs_dy6v", "name": "☁️ 6v电影", "enable": true},
+      {"key": "nodejs_djg", "name": "☁️ 短剧狗", "enable": true},
       {"key": "nodejs_sm3", "name": "☁️ 久久短剧", "enable": true},
       {"key": "nodejs_dongpian", "name": "🎬 懂片帝", "enable": true},
       {"key": "nodejs_ppnix", "name": "🎬 PPnix", "enable": true},
       {"key": "nodejs_pomo", "name": "🎬 Pomo", "enable": true},
       {"key": "nodejs_movtor", "name": "🎬 Movtor", "enable": true},
+      {"key": "nodejs_viptu", "name": "🎬 VIP兔", "enable": true},
       {"key": "nodejs_chuchun", "name": "🎬 初春吧", "enable": true},
       {"key": "nodejs_ddz", "name": "🎬 蛋蛋赞", "enable": true},
       {"key": "nodejs_cuptgr", "name": "🎬 茶杯虎", "enable": true},
@@ -350,9 +372,11 @@ var index_config_default = {
       {"key": "nodejs_fktv", "name": "🎬 凡客TV", "enable": true},
       {"key": "nodejs_bttwo", "name": "🎬 两个BT", "enable": true},
       {"key": "nodejs_duse", "name": "🎬 毒舌电影", "enable": true},
+      {"key": "nodejs_sszz", "name": "🎬 西瓜影院", "enable": true},
       {"key": "nodejs_kuke", "name": "🎬 酷客影院", "enable": true},
       {"key": "nodejs_uukan", "name": "🎬 优优影视", "enable": true},
       {"key": "nodejs_mogo", "name": "🎬 蘑菇影视", "enable": true},
+      {"key": "nodejs_qinghe", "name": "🎬 青禾影视", "enable": true},
       {"key": "nodejs_jszj", "name": "🎬 极速追剧", "enable": true},
       {"key": "nodejs_dami", "name": "🎬 大米星球", "enable": true},
       {"key": "nodejs_ysdq", "name": "🎬 影视大全", "enable": true},
@@ -362,6 +386,7 @@ var index_config_default = {
       {"key": "nodejs_aggduanju", "name": "🎬 聚合短剧", "enable": true},
       {"key": "nodejs_quanwang", "name": "🎬 聚合采集", "enable": true},
       {"key": "nodejs_luman", "name": "🎬 路漫漫", "enable": true},
+{"key": "nodejs_animex", "name": "🎬 AnimeX", "enable": true},
       {"key": "nodejs_dm84", "name": "🎬 动漫巴士", "enable": true},
       {"key": "nodejs_xgcartoon", "name": "🎬 西瓜卡通", "enable": true},
       {"key": "nodejs_qingting", "name": "🎧 蜻蜓FM", "enable": true},
@@ -393,6 +418,7 @@ var index_config_default = {
       {"key": "nodejs_caomei", "name": "🔞 草莓视频", "enable": true},
       {"key": "nodejs_anwang", "name": "🔞 暗网天堂", "enable": true},
       {"key": "nodejs_newav", "name": "🔞 NewAV", "enable": true},
+      {"key": "nodejs_hongtao", "name": "🔞 红桃视频", "enable": true},
       {"key": "nodejs_push", "name": "🚀 手动推送", "enable": true}
     ]
   },
