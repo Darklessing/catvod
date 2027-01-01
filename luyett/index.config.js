@@ -108,6 +108,9 @@ var index_config_default = {
   lxyy: {
     urls: ["https://tv.lxyy.club"]
   },
+  panzi: {
+    urls: ["https://www.kdocs.cn/l/cgXhBgrZvgB7"]
+  },
   duse: {
     urls: ["https://www.duse0.com", "https://www.duse1.com", "https://www.duse2.com", "https://www.duse3.com", "https://www.duse4.com"]
   },
@@ -340,7 +343,7 @@ var index_config_default = {
     list: [
       {"key": "nodejs_douban", "name": "☘️ 豆瓣", "enable": true},
       {"key": "nodejs_baseset", "name": "⚙️ 配置中心", "enable": true},
-      {"key": "nodejs_20261231", "name": "📅 20261231", "enable": true},
+      {"key": "nodejs_20270101", "name": "📅 20270101", "enable": true},
       {"key": "nodejs_wanoujuhe", "name": "☁️ 玩偶", "enable": true},
       {"key": "nodejs_wouniu", "name": "☁️ 蜗牛", "enable": true},
       {"key": "nodejs_jying", "name": "☁️ 聚影", "enable": true},
@@ -352,6 +355,7 @@ var index_config_default = {
       {"key": "nodejs_guangyaqsxy", "name": "☁️ 光鸭臻影社", "enable": true},
       {"key": "nodejs_gyweb", "name": "☁️ 观影视界", "enable": true},
       {"key": "nodejs_lxyy", "name": "☁️ 洛雪聚合", "enable": true},
+      {"key": "nodejs_panzi", "name": "☁️ 盘子文档", "enable": true},
       {"key": "nodejs_hdmoli", "name": "☁️ HDmoli", "enable": true},
       {"key": "nodejs_dy6v", "name": "☁️ 6v电影", "enable": true},
       {"key": "nodejs_djg", "name": "☁️ 短剧狗", "enable": true},
