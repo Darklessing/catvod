@@ -51473,7 +51473,7 @@ function pzDiagCard() {
   if (c && c.kind === "fail-stale" && pzCount(pzState.data)) {
     var cacheAt = c.cacheAt || c.lastPullAt || pzState.lastPullAt || pzState.atBy.all || 0;
     return {
-      vod_id: "panzi-diag", vod_name: "盘子文档拉取失败·正在用旧缓存",
+      vod_id: "panzi-diag", vod_name: "数据拉取失败·正在用旧缓存",
       vod_pic: "", vod_remarks: "检查 " + pzFmtTime(c.at) + " · 失败 · 旧缓存 " + (pzFmtTime(cacheAt) || "未知时间") + " · 进站/配置中心查看",
       vod_content: "盘子文档（金山文档）拉取失败，正在用旧缓存，数据可能不是最新。" +
         "检查时间：" + pzFmtTime(c.at) + "；失败时间：" + pzFmtTime(c.at) +
@@ -51487,7 +51487,7 @@ function pzDiagCard() {
   var at = (c && c.at) || Date.now();
   var diag = (c && c.diag) || pzState.diag || "";
   return {
-    vod_id: "panzi-diag", vod_name: "盘子文档数据拉取失败",
+    vod_id: "panzi-diag", vod_name: "数据拉取失败",
     vod_pic: "", vod_remarks: "检查 " + pzFmtTime(at) + " · 失败 · 进站/配置中心查看",
     vod_content: "盘子文档（金山文档）拉取全量数据失败。检查时间：" + pzFmtTime(at) + "；失败时间：" + pzFmtTime(at) +
       "。请进盘子文档站点或配置中心「盘子文档」页查看，可点「立即刷新数据」重试，或扫码登录后再刷新；失败原因：" +
@@ -51503,7 +51503,7 @@ function pzFirstOkCard() {
   var count = c.count || pzCount(pzState.data);
   if (c.kind === "version-unchanged") {
     return {
-      vod_id: "panzi-diag-ok", vod_name: "盘子文档版本号未变·复用旧缓存",
+      vod_id: "panzi-diag-ok", vod_name: "版本号未变·复用旧缓存",
       vod_pic: "", vod_remarks: "检查 " + pzFmtTime(c.at) + " · 全量" + count + "条",
       vod_content: "盘子文档版本号检查完成，文档未变动，复用旧缓存。检查时间：" + pzFmtTime(c.at) +
         "；最近拉取成功时间：" + (pzFmtTime(c.lastPullAt || pzState.lastPullAt) || "未知") +
@@ -51514,7 +51514,7 @@ function pzFirstOkCard() {
   }
   var at = c.at || pzState.lastPullAt || Date.now();
   return {
-    vod_id: "panzi-diag-ok", vod_name: "盘子文档数据拉取成功",
+    vod_id: "panzi-diag-ok", vod_name: "数据拉取成功",
     vod_pic: "", vod_remarks: "检查 " + pzFmtTime(at) + " · 全量" + count + "条",
     vod_content: "盘子文档拉取全量数据成功。检查时间：" + pzFmtTime(at) + "；拉取成功时间：" + pzFmtTime(c.lastPullAt || pzState.lastPullAt || at) +
       "；全量数据总条数：" + count + "条。30分钟内进站/搜索复用此缓存，此卡显示该次拉取成功时间。" +
