@@ -52109,7 +52109,17 @@ panziUrlsRoute = async function (e) { panziUrlsInst.createRoutes(e); };
 panziSpider = {
   meta: { key: "panzi", name: "☁️盘子文档", type: 3 },
   api: async function (e) {
-    e.post("/init", async function () { return {}; });
+    e.post("/init", async function (req) {
+      // Node269: entering the site may serve the app's cached home
+      // list without calling /home (observed 2027-01-02 21:44:
+      // expired cache, restart + enter, diag still 21:04), so init
+      // is the entry hook that must start the expiry check. Fire
+      // and forget: a following /home|/category|/search coalesces
+      // into this same inflight load and waits for it; init itself
+      // never blocks on a full pull. Fresh cache returns at once.
+      try { pzLoad(req, false, true).catch(function () {}); } catch (e) {}
+      return {};
+    });
     e.post("/home", async function (req) {
       try {
         var recs = await pzLoad(req, false, true);
@@ -52143,7 +52153,11 @@ panziSpider = {
       var body = req.body || {};
       var id = String(Array.isArray(body.id) ? body.id[0] : (body.id || ""));
       if (id === "panzi-diag-ok") {
-        await pzCacheLoad(req);
+        // Node269: the diag card may come from the app's cached home
+        // list; opening it is an entry, so an expired cache checks
+        // (probe/renew or pull) before the card renders. Record
+        // detail below stays read-only (node262 item9).
+        await pzLoad(req, false, true);
         var chk = pzCheck();
         if (!chk || chk.kind === "fail-stale" || chk.kind === "fail-empty") {
           return { list: [Object.assign(pzDiagCard(), { vod_play_from: "盘子文档", vod_play_url: "诊断$panzi-diag" })] };
@@ -52151,7 +52165,8 @@ panziSpider = {
         return { list: [Object.assign(pzFirstOkCard(), { vod_play_from: "盘子文档", vod_play_url: "诊断$panzi-diag-ok" })] };
       }
       if (id === "panzi-diag" || id.indexOf("pz:") !== 0) {
-        await pzCacheLoad(req);
+        if (id === "panzi-diag") await pzLoad(req, false, true);
+        else await pzCacheLoad(req);
         return { list: [Object.assign(pzDiagCard(), { vod_play_from: "盘子文档", vod_play_url: "诊断$panzi-diag" })] };
       }
       // Node259: pz:<sheet>:<title+links hash>. Anything else under
