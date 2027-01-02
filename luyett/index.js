@@ -49939,6 +49939,15 @@ var panziSpider, panziUrlsRoute, panziExports = {}, panziMod = W(() => {
 // total/pagecount count records only. Home/category keep the
 // resident status card. Search still triggers the same pzLoad and
 // writes the same diag/lastCheck records.
+// Node267: one narrow exception to node264 (user): only a first
+// search with cache 0 whose pull fails (fail-empty, incl. repeats
+// inside the 5min backoff while cache is still 0) returns the
+// failure diagnostic card alone (total 1), reminding the user to
+// enter the site / 配置中心 to look, so it is not indistinguishable
+// from "title not in document". A successful pull with no match
+// (document simply has no such resource) returns total 0, and a
+// failed re-pull with old cache present (fail-stale) also carries
+// no card -- matches / no-match keep exact record counts.
 // Node262: audit optimisation (item15 search-year handling unchanged):
 // WS response sequence/range validation, authoritative empty 分类,
 // sheet-structure validation, 5min failure backoff, guest retry when a
@@ -51465,12 +51474,12 @@ function pzDiagCard() {
     var cacheAt = c.cacheAt || c.lastPullAt || pzState.lastPullAt || pzState.atBy.all || 0;
     return {
       vod_id: "panzi-diag", vod_name: "盘子文档拉取失败·正在用旧缓存",
-      vod_pic: "", vod_remarks: "失败 " + pzFmtTime(c.at) + " · 旧缓存 " + (pzFmtTime(cacheAt) || "未知时间") + " · 点开看原因",
+      vod_pic: "", vod_remarks: "检查 " + pzFmtTime(c.at) + " · 失败 · 旧缓存 " + (pzFmtTime(cacheAt) || "未知时间") + " · 进站/配置中心查看",
       vod_content: "盘子文档（金山文档）拉取失败，正在用旧缓存，数据可能不是最新。" +
-        "失败时间：" + pzFmtTime(c.at) +
+        "检查时间：" + pzFmtTime(c.at) + "；失败时间：" + pzFmtTime(c.at) +
         "；缓存时间（最近拉取成功）：" + (pzFmtTime(cacheAt) || "未知") +
         "；旧缓存全量" + (c.count || pzCount(pzState.data)) + "条。" +
-        "可到配置中心「盘子文档」页点「立即刷新数据」重试，或扫码登录后再刷新；失败原因：" +
+        "请进盘子文档站点或配置中心「盘子文档」页查看，可点「立即刷新数据」重试，或扫码登录后再刷新；失败原因：" +
         (c.diag || pzState.diag || "未知"),
       style: { type: "rect", ratio: 0.75 }
     };
@@ -51479,9 +51488,9 @@ function pzDiagCard() {
   var diag = (c && c.diag) || pzState.diag || "";
   return {
     vod_id: "panzi-diag", vod_name: "盘子文档数据拉取失败",
-    vod_pic: "", vod_remarks: "失败 " + pzFmtTime(at) + " · 点开看原因",
-    vod_content: "盘子文档（金山文档）拉取全量数据失败。失败时间：" + pzFmtTime(at) +
-      "。可到配置中心「盘子文档」页点「立即刷新数据」重试，或扫码登录后再刷新；失败原因：" +
+    vod_pic: "", vod_remarks: "检查 " + pzFmtTime(at) + " · 失败 · 进站/配置中心查看",
+    vod_content: "盘子文档（金山文档）拉取全量数据失败。检查时间：" + pzFmtTime(at) + "；失败时间：" + pzFmtTime(at) +
+      "。请进盘子文档站点或配置中心「盘子文档」页查看，可点「立即刷新数据」重试，或扫码登录后再刷新；失败原因：" +
       (diag || "未知"),
     style: { type: "rect", ratio: 0.75 }
   };
@@ -51506,8 +51515,8 @@ function pzFirstOkCard() {
   var at = c.at || pzState.lastPullAt || Date.now();
   return {
     vod_id: "panzi-diag-ok", vod_name: "盘子文档数据拉取成功",
-    vod_pic: "", vod_remarks: pzFmtTime(at) + " · 全量" + count + "条",
-    vod_content: "盘子文档拉取全量数据成功。拉取成功时间：" + pzFmtTime(at) +
+    vod_pic: "", vod_remarks: "检查 " + pzFmtTime(at) + " · 全量" + count + "条",
+    vod_content: "盘子文档拉取全量数据成功。检查时间：" + pzFmtTime(at) + "；拉取成功时间：" + pzFmtTime(c.lastPullAt || pzState.lastPullAt || at) +
       "；全量数据总条数：" + count + "条。30分钟内进站/搜索复用此缓存，此卡显示该次拉取成功时间。" +
       ((c.diag || pzState.diag) ? " 诊断：" + (c.diag || pzState.diag) : ""),
     style: { type: "rect", ratio: 0.75 }
@@ -52198,10 +52207,19 @@ panziSpider = {
       var recs;
       try { recs = await pzLoad(req, false, true); }
       catch (err) { recs = pzState.data || null; }
+      // Node267: only cache-0 first-search pull failure
+      // (fail-empty, backoff repeats while cache is still 0
+      // included) shows the failure diagnostic card reminding the
+      // user to enter the site / 配置中心 -- otherwise it looks
+      // exactly like "title not in the document". A successful
+      // pull with no match, and a failed re-pull with old cache
+      // present, show no card.
+      var chk = pzCheck();
+      var firstFail = !!(chk && chk.kind === "fail-empty" && (!recs || !pzCount(recs)));
       if (!recs || !pzCount(recs)) {
-        // Node264: no diagnostic card in search, even on pull
-        // failure with no cache -- the failure stays recorded for
-        // home/category/配置中心; search simply finds nothing.
+        if (firstFail) {
+          return { list: page === 1 ? [pzDiagCard()] : [], page: page, pagecount: 1, limit: 30, total: 1 };
+        }
         return { list: [], page: page, pagecount: 1, limit: 30, total: 0 };
       }
       var norm = function (s) {
@@ -52235,7 +52253,10 @@ panziSpider = {
         });
       });
       // Node262 (item8): no match is total 0 with no status card,
-      // so a deleted title simply searches to nothing.
+      // so a deleted title simply searches to nothing. Node267:
+      // cache exists here (fresh, renewed, or old cache after a
+      // failed re-pull), so no card either way -- the card is
+      // only for cache-0 first-search pull failure above.
       if (!found.length) return { list: [], page: page, pagecount: 1, limit: 30, total: 0 };
       return pzPage(req, "a", found, page, false);
     });
