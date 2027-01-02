@@ -52205,7 +52205,10 @@ panziSpider = {
         return { list: [], page: page, pagecount: 1, limit: 30, total: 0 };
       }
       var norm = function (s) {
-        var t = String(s || "").replace(/\s+/g, "");
+        // Node265: document titles may carry invisible bidi/zero-width
+        // marks (e.g. 我们生活在南京\u200e (2026)) that broke exact match
+        // after a successful first pull; strip them on both sides.
+        var t = String(s || "").replace(/[\u200b-\u200f\ufeff\u202a-\u202e\u2060]/g, "").replace(/\s+/g, "");
         // Year marker and everything after it is suffix: (2026) [4K 60FPS] / [动作 动画] / ⭐8.6
         t = t.replace(/[\(（](?:19|20)\d{2}[\)）].*$/, "");
         // No-year titles: repeatedly strip trailing bracket / rating / quality suffixes.
