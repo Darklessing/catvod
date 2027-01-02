@@ -261,8 +261,8 @@ var index_config_default = {
   kanqiu9580: {
     urls: ["https://www.9580.cc"]
   },
-  huashijie: {
-    urls: ["https://huashijie.tv"]
+  yangwei: {
+    urls: ["http://192.151.150.154", "http://shangyan-livod-cdn.cmsrict.com", "http://198.204.228.26", "http://107.150.60.122", "http://by4.nty.tv189.cn", "http://cdn5.163189.xyz", "http://38.75.136.137:98", "http://120.198.84.146:9901", "http://183.129.255.66:8480", "https://english-livebkali.cgtn.com", "http://8.138.7.223", "http://173.208.234.146", "https://tencentplay.gztv.com", "http://gfr.x3322.net:9901", "https://srs.iybtv.cn"]
   },
   getav: {
     urls: ["https://getav.co"]
@@ -302,6 +302,9 @@ var index_config_default = {
   },
   hongtao: {
     urls: ["http://fhapi9.com/api.php/provide/vod/at/json", "https://heiliaozyapi.com/api.php/provide/vod/", "https://apidanaizi.com/api.php/provide/vod/", "https://jkunzyapi.com/api.php/provide/vod", "https://91md.me/api.php/provide/vod/", "https://lbapi9.com/api.php/provide/vod/", "https://xingba222.com/api.php/provide/vod/at/json", "https://155api.com/api.php/provide/vod/at/json"]
+  },
+  koreanporn: {
+    urls: ["https://koreanpornmovie.com", "https://www.koreanpornmovie.com"]
   },
   rouvideo: {
     urls: ["https://rou.video"]
@@ -343,7 +346,7 @@ var index_config_default = {
     list: [
       {"key": "nodejs_douban", "name": "☘️ 豆瓣", "enable": true},
       {"key": "nodejs_baseset", "name": "⚙️ 配置中心", "enable": true},
-      {"key": "nodejs_20270101", "name": "📅 20270101", "enable": true},
+      {"key": "nodejs_20270102", "name": "📅 20270102", "enable": true},
       {"key": "nodejs_wanoujuhe", "name": "☁️ 玩偶", "enable": true},
       {"key": "nodejs_wouniu", "name": "☁️ 蜗牛", "enable": true},
       {"key": "nodejs_jying", "name": "☁️ 聚影", "enable": true},
@@ -396,7 +399,7 @@ var index_config_default = {
       {"key": "nodejs_qingting", "name": "🎧 蜻蜓FM", "enable": true},
       {"key": "nodejs_ximalaya", "name": "🎧 喜马拉雅", "enable": true},
       {"key": "nodejs_tingyou", "name": "🎧 听友听书", "enable": true},
-      {"key": "nodejs_huashijie", "name": "📺 华视界直播", "enable": true},
+      {"key": "nodejs_yangwei", "name": "📺 央卫直播", "enable": true},
       {"key": "nodejs_kanqiu9580", "name": "⚽ 9580看球", "enable": true},
       {"key": "nodejs_sharemount", "name": "📦 网盘合集", "enable": true},
       {"key": "nodejs_mycloud", "name": "⭐️ 我的网盘", "enable": true},
@@ -423,6 +426,7 @@ var index_config_default = {
       {"key": "nodejs_anwang", "name": "🔞 暗网天堂", "enable": true},
       {"key": "nodejs_newav", "name": "🔞 NewAV", "enable": true},
       {"key": "nodejs_hongtao", "name": "🔞 红桃视频", "enable": true},
+      {"key": "nodejs_koreanporn", "name": "🔞 Korean Porn", "enable": true},
       {"key": "nodejs_push", "name": "🚀 手动推送", "enable": true}
     ]
   },
