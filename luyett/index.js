@@ -50668,12 +50668,15 @@ function pzRowsToRecords(rows, colByName) {
 // encoded as ArrayBuffer inside the envelope (f.m transform in preload).
 async function pzWsLoad(sid, cookie, notes, deadline, keysWanted) {
   function left(cap) { return Math.max(2000, Math.min(cap || 10000, deadline - Date.now())); }
-  // Share page intermittently answers 302 (node236 user diag: HTTP302/
-  // 无conn_id); follow redirects merging Set-Cookie, retry when the
-  // landed page still has no conn_id.
-  var page = { status: 0 }, html = "", connid = "", ugroup = "", fver = "", csrf = "";
+  // Share page host (node251): www.kdocs.cn/l now 302s to the /view/
+  // preview shell (and clears hadSingleSign), which carries no conn_id;
+  // docs.kdocs.cn/l still serves the office page with conn_id/csrf.
+  // Try docs first, www as fallback, docs again.
+  var page = { status: 0 }, html = "", connid = "", ugroup = "", fver = "", csrf = "", pageHost = "";
+  var pageHosts = ["docs.kdocs.cn", "www.kdocs.cn", "docs.kdocs.cn"];
   for (var attempt = 0; attempt < 3; attempt++) {
-    page = await pzReqFollow("https://www.kdocs.cn/l/" + sid, {
+    pageHost = pageHosts[attempt];
+    page = await pzReqFollow("https://" + pageHost + "/l/" + sid, {
       cookie: (cookie ? cookie + "; " : "") + "hadSingleSign=true", timeout: left(20000)
     });
     html = page.buf ? page.buf.toString("utf8") : "";
@@ -50681,10 +50684,10 @@ async function pzWsLoad(sid, cookie, notes, deadline, keysWanted) {
     connid = pick("conn_id"); ugroup = pick("user_group"); fver = pick("file_version"); csrf = pick("csrf_token");
     if (connid) break;
   }
-  notes.push("页面:HTTP" + page.status + (page.hops ? "/跳转" + page.hops : "") + (connid ? "/ok" : "/无conn_id"));
+  notes.push("页面:" + pageHost + "/HTTP" + page.status + (page.hops ? "/跳转" + page.hops : "") + (connid ? "/ok" : "/无conn_id"));
   if (!connid) return null;
   var ck = pzMergeCookie(cookie, page.cookie) + "; hadSingleSign=true";
-  var H = { "x-csrf-rand": csrf, "x-forward-region": "hwy", Referer: "https://www.kdocs.cn/l/" + sid };
+  var H = { "x-csrf-rand": csrf, "x-forward-region": "hwy", Referer: "https://" + pageHost + "/l/" + sid };
   var sess = await pzReq("https://www.kdocs.cn/api/v3/office/session/" + sid + "/db?first", {
     method: "POST", cookie: ck, headers: H, timeout: left(),
     body: JSON.stringify({ token: "", group: ugroup, connid: connid, fileid: "", front_ver: fver, endpoint_id: "", args: { auto_slim: true }, conn_type: 0 })
@@ -50835,8 +50838,9 @@ async function pzWsLoad(sid, cookie, notes, deadline, keysWanted) {
 // Cheap version probe: share page only, no session/open/WS. Returns the
 // current file_version string, or "" when it cannot be read.
 async function pzFetchFileVersion(sid, cookie, notes) {
+  var hosts = ["docs.kdocs.cn", "www.kdocs.cn", "docs.kdocs.cn"];
   for (var attempt = 0; attempt < 3; attempt++) {
-    var page = await pzReqFollow("https://www.kdocs.cn/l/" + sid, {
+    var page = await pzReqFollow("https://" + hosts[attempt] + "/l/" + sid, {
       cookie: (cookie ? cookie + "; " : "") + "hadSingleSign=true", timeout: 20000
     });
     var html = page.buf ? page.buf.toString("utf8") : "";
@@ -51015,8 +51019,12 @@ function pzSetCookies(headers) {
   var sc = headers && headers["set-cookie"];
   if (!sc) return "";
   return (Array.isArray(sc) ? sc : [sc]).map(function (line) {
+    // Skip deletion cookies (empty value / Max-Age=0 / 1970 expiry): the
+    // share redirect clears hadSingleSign this way, and merging the empty
+    // value would strip it from the next hop (node251).
+    if (/max-age=0/i.test(line) || /expires=Thu, 01 Jan 1970/i.test(line)) return "";
     var m = String(line).match(/^([^=;]+)=([^;]*)/);
-    return m ? m[1].trim() + "=" + m[2].trim() : "";
+    return m && m[2].trim() ? m[1].trim() + "=" + m[2].trim() : "";
   }).filter(Boolean).join("; ");
 }
 // GET following 301/302/303/307/308 hops, merging Set-Cookie per hop;
@@ -51040,7 +51048,7 @@ function pzMergeCookie(a, b) {
   [a, b].forEach(function (c) {
     String(c || "").split(";").forEach(function (p) {
       var i = p.indexOf("=");
-      if (i > 0) map[p.slice(0, i).trim()] = p.slice(i + 1).trim();
+      if (i > 0 && p.slice(i + 1).trim()) map[p.slice(0, i).trim()] = p.slice(i + 1).trim();
     });
   });
   return Object.keys(map).map(function (k) { return k + "=" + map[k]; }).join("; ");
